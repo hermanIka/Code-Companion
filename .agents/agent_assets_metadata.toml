@@ -1,0 +1,56 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "jTQgU6iKPthGfqqqaKRtG"
+uri = "file://artifacts/isc-platform/public/images/hero-campus.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "yTcz7yUQFUZpaA8c71aMt"
+uri = "file://artifacts/isc-platform/public/images/course-commerce.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "BCp8hu4QSAnzjbQ9iZjA0"
+uri = "file://artifacts/isc-platform/public/images/course-finance.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "jFxzm69EcKfqLyuOFgeog"
+uri = "file://artifacts/isc-platform/public/images/course-marketing.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "FVWdxOHaT4noObCV7POda"
+uri = "file://artifacts/isc-platform/public/images/course-informatique.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "iZLxdHTzpkR5BAH-GL7Cf"
+uri = "file://artifacts/isc-platform/public/images/course-management.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "hINFiVFJexpiTuwzog9Ua"
+uri = "file://artifacts/isc-platform/public/images/about-campus.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "TOb7kOfOEecTLF5GRfvLo"
+uri = "file://artifacts/isc-platform/public/images/students-campus.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "x3RYHD3KMSNH9gUI1p3Z_"
+uri = "file://artifacts/isc-platform/public/images/course-default.png"
+type = "image"
+title = "generated_image"

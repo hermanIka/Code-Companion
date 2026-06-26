@@ -87,23 +87,27 @@ export default function Home() {
 
   return (
     <AppLayout>
-      <div className="relative flex flex-col items-center justify-center min-h-[65vh] px-4 text-center bg-gradient-to-br from-primary/5 via-background to-primary/10 border-b overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-48 h-48 bg-primary/8 rounded-full blur-2xl animate-pulse" style={{ animationDelay: "1s" }} />
+      <div className="relative flex flex-col items-center justify-center min-h-[70vh] px-4 text-center border-b overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="/images/hero-campus.png"
+            alt="Campus ISC Mbujimayi"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
         </div>
-        <div className="relative animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground max-w-3xl mb-6 leading-tight">
+        <div className="relative animate-in fade-in slide-in-from-bottom-4 duration-700 z-10">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white max-w-3xl mb-6 leading-tight drop-shadow-lg">
             {t("home.hero_title")}
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mb-8">
+          <p className="text-lg text-white/85 max-w-2xl mb-8 drop-shadow">
             {t("home.hero_subtitle")}
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Button asChild size="lg" className="shadow-lg hover:shadow-primary/25 hover:shadow-xl transition-shadow">
+            <Button asChild size="lg" className="shadow-lg bg-white text-primary hover:bg-white/90 font-semibold">
               <Link href="/courses">{t("home.explore_programs")}</Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/15 backdrop-blur-sm">
               <Link href="/sign-up">{t("home.register_now")}</Link>
             </Button>
           </div>
@@ -204,13 +208,11 @@ export default function Home() {
               courses.map((course: Course) => (
                 <Card key={course.id} className="flex flex-col hover-elevate transition-all duration-200">
                   <div className="aspect-video w-full overflow-hidden rounded-t-xl bg-muted">
-                    {course.thumbnail ? (
-                      <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary">
-                        <BookOpen className="h-12 w-12 opacity-50" />
-                      </div>
-                    )}
+                    <img
+                      src={course.thumbnail || "/images/course-default.png"}
+                      alt={course.title}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <CardHeader>
                     <div className="flex items-center gap-2 mb-2">
