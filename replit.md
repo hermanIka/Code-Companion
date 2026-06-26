@@ -1,137 +1,83 @@
-# ISC Mbujimayi — Digital Platform
+# ISC Mbujimayi — Plateforme Académique Digitale
 
-## Overview
+Plateforme complète de gestion académique et e-learning pour l'Institut Supérieur de Commerce de Mbujimayi (DRC).
 
-Full-stack digital platform for **Institut Supérieur de Commerce (ISC) Mbujimayi** (DRC).
-Combines e-learning, academic management (inscriptions/filieres), and mobile-money payments.
+## Run & Operate
 
-pnpm workspace monorepo using TypeScript throughout.
+- **Frontend**: workflow `ISC Platform` → `VITE_CLERK_PUBLISHABLE_KEY=$CLERK_PUBLISHABLE_KEY PORT=25266 BASE_PATH=/ pnpm --filter @workspace/isc-platform run dev`
+- **API**: workflow `artifacts/api-server: API Server` → port 8080
+- `pnpm install` — installer toutes les dépendances
+- `pnpm run typecheck` — vérification TypeScript complète
+- `pnpm run build` — build toutes les packages
+- `pnpm --filter @workspace/api-spec run codegen` — régénérer hooks et schemas depuis OpenAPI
+- `pnpm --filter @workspace/db run push` — pousser le schéma DB (dev uniquement)
+- `pnpm --filter @workspace/api-server run seed` — seeder les données initiales
 
-## Architecture
+## Required env/secrets
 
-| Layer | Package | Notes |
-|---|---|---|
-| Frontend | `artifacts/isc-platform` | React + Vite, Clerk auth, shadcn/ui |
-| Backend API | `artifacts/api-server` | Express 5, Clerk middleware |
-| Database | `lib/db` | PostgreSQL + Drizzle ORM |
-| API Spec | `lib/api-spec` | OpenAPI 3.0 YAML + Orval codegen |
-| API Client | `lib/api-client-react` | Orval-generated React Query hooks |
-| API Zod | `lib/api-zod` | Orval-generated Zod schemas |
+- `DATABASE_URL` — PostgreSQL (auto-provisionné par Replit)
+- `CLERK_PUBLISHABLE_KEY` — Clerk auth (pk_test_...)
+- `CLERK_SECRET_KEY` — Clerk auth (sk_test_...)
+- `RESEND_API_KEY` — Emails (re_...)
+- `VITE_CLERK_PUBLISHABLE_KEY` — injecté via commande workflow ($CLERK_PUBLISHABLE_KEY)
+- `VITE_CLERK_PROXY_URL` — optionnel, proxy Clerk
+- `PAYMENT_CALLBACK_SECRET` — optionnel, sécurité callbacks mobile money
 
 ## Stack
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Auth**: Clerk (`@clerk/express` on backend, `@clerk/react` on frontend)
-- **UI**: shadcn/ui + Tailwind CSS
-- **Routing**: react-router-dom v7 (frontend) — wouter-compatible shim at `src/lib/router.tsx`
-- **State/data**: TanStack Query (via Orval-generated hooks)
+- pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React 19 + Vite + Wouter v3 (routing) + Tailwind CSS v4
+- API: Express 5 + Clerk auth
+- DB: PostgreSQL + Drizzle ORM
+- Auth: Clerk (rôles stockés en DB, pas dans publicMetadata)
+- Validation: Zod, drizzle-zod
+- API codegen: Orval (OpenAPI → React Query hooks + Zod schemas)
+- Build: esbuild (CJS bundle)
+- i18n: i18next (FR/EN)
+- PDF: pdfkit (certificats)
+- Emails: Resend
+- Paiements: Mobile Money (Orange, Airtel, MTN)
 
-## Branding
+## Where things live
 
-- Primary: navy `#1a3c6e` (HSL 215 61% 27%)
-- Accent: gold `#E67E22` (HSL 28 78% 52%)
-- Dark navy sidebar
-- Fonts: Inter (headings), Source Sans 3 (body)
-- Logo: `artifacts/isc-platform/public/images/logo-isc.jpg`
+- `lib/api-spec/openapi.yaml` — source de vérité API
+- `lib/db/src/schema/` — schémas Drizzle ORM
+- `lib/api-client-react/src/generated/` — hooks React Query générés
+- `lib/api-zod/src/generated/` — schemas Zod générés
+- `artifacts/api-server/src/routes/` — routes Express
+- `artifacts/api-server/src/middlewares/auth.ts` — middleware Clerk + rôles
+- `artifacts/isc-platform/src/` — frontend React
+- `artifacts/isc-platform/src/App.tsx` — routes Wouter
+- `artifacts/isc-platform/src/pages/` — toutes les pages par rôle
+- `CONTEXT.md` — contexte métier détaillé
+- `SPECS.md` — spécifications modules
 
-## User Roles (7)
+## Architecture decisions
 
-`VISITOR` · `STUDENT` · `TEACHER` · `ACADEMIC_SERVICE` · `FINANCIAL_SERVICE` · `ADMIN` · `DIRECTOR`
+- **Wouter v3** à la place de react-router-dom (bundle 1.5kB vs 50kB — réseau DRC)
+- **Rôles en DB** (`users.role`) pas dans Clerk `publicMetadata` — permet JOINs SQL et changements atomiques
+- **Mobile Money DRC** : opérateurs MTN, Airtel, Orange ; types INSCRIPTION | MINERVAL | EXAM_FEES
+- **Callback paiement** sécurisé via `PAYMENT_CALLBACK_SECRET` + header `x-callback-secret`
+- **VITE_CLERK_PUBLISHABLE_KEY** doit être passé en préfixe de commande workflow (pas comme secret direct)
 
-Each role has a dedicated dashboard route:
-- `/dashboard/student` — enrolled courses, progress, stats
-- `/dashboard/teacher` — course management, evaluations
-- `/dashboard/academic` — inscriptions management
-- `/dashboard/financial` — payment analytics
-- `/dashboard/admin` — user & system management
-- `/dashboard/director` — consolidated KPIs
+## Product
 
-## Functional Modules (10)
+Rôles utilisateurs : VISITOR, STUDENT, TEACHER, ACADEMIC_SERVICE, FINANCIAL_SERVICE, ADMIN, DIRECTOR.
+Modules : e-learning (cours/modules/chapitres), inscriptions, paiements mobile money, certificats PDF, forum, chatbot FAQ, analytics par rôle.
 
-1. **Authentication** — Clerk-managed sign-in/sign-up
-2. **Users & Roles** — `GET/PATCH /api/users`, role management
-3. **Filieres** — Academic programs CRUD
-4. **Students & Teachers** — Profile management
-5. **Inscriptions** — Application workflow (PENDING → UNDER_REVIEW → APPROVED/REJECTED)
-6. **Courses** — Catalogue with modules & chapters (VIDEO/PDF/TEXT)
-7. **Enrollments & Progress** — Chapter progress tracking, certificate auto-generation
-8. **Evaluations** — Quiz/assignment creation, answer submission, grading
-9. **Payments** — Mobile money (MTN, Airtel, Orange) with async simulation + PDF receipts (`GET /payments/:id/receipt`)
-10. **Forum & Chatbot** — Per-course discussion forum, FAQ chatbot
+## User preferences
 
-## Backend Services
+_Populate as you build — explicit user instructions worth remembering across sessions._
 
-- **Mobile Money Mock** — `src/lib/mobileMoneyService.ts`: Per-operator adapters (MTN/Airtel/Orange) with distinct delay ranges (2–4 sec) and operatorRef prefixes. 90% success rate. On CONFIRMED, calls `postPaymentService`.
-- **Post-Payment Service** — `src/lib/postPaymentService.ts`: Called by both async simulator and webhook callback on payment confirmation. Resolves student email from `usersTable` via `student.userId`. Logs full receipt email content to console (SMTP-ready). If `COURSE_FEE` + `courseId` in payment metadata, creates enrollment row in DB automatically.
-- **PDF Service** — `src/lib/pdfService.ts`: Generates branded PDFs using pdfkit. Two functions:
-  - `generatePaymentReceiptPDF(data, res)` — for `GET /payments/:id/receipt`
-  - `generateCertificatePDF(data, res)` — for `GET /certificates/:id/download` (A4 landscape, gold border, QR code)
-- **Swagger UI** — Served at `/api/docs` (swagger-ui-express). Full OpenAPI 3.0 spec in `src/swagger.ts`.
+## Gotchas
 
-## Key Commands
+- `VITE_CLERK_PUBLISHABLE_KEY` doit être injecté dans la commande workflow avec `VITE_CLERK_PUBLISHABLE_KEY=$CLERK_PUBLISHABLE_KEY`
+- Le workflow API utilise le port 8080 (déjà géré par l'artifact toml)
+- Après `pnpm --filter @workspace/api-spec run codegen`, toujours relancer `pnpm run typecheck:libs`
+- Les schémas de body OpenAPI doivent être nommés par entité (ex: `CourseInput`), pas par opération (ex: `CreateCourseBody`) pour éviter TS2308
 
-```bash
-# Typecheck
-pnpm run typecheck
+## Pointers
 
-# Build all
-pnpm run build
-
-# Regenerate API hooks from OpenAPI spec
-pnpm --filter @workspace/api-spec run codegen
-# ⚠️ After codegen: manually reset lib/api-zod/src/index.ts to:
-#   export * from "./generated/api";
-
-# Push DB schema changes (dev only)
-pnpm --filter @workspace/db run push
-
-# Seed database
-pnpm --filter @workspace/api-server run seed
-
-# Run API server
-pnpm --filter @workspace/api-server run dev
-
-# Run frontend
-pnpm --filter @workspace/isc-platform run dev
-```
-
-## API Response Shape Reference
-
-| Endpoint | Response field |
-|---|---|
-| `GET /api/courses` | `.courses[]` |
-| `GET /api/users` | `.users[]`, `.total` |
-| `GET /api/teachers` | direct array |
-| `GET /api/modules/:courseId` | direct array |
-| `GET /api/chapters/:moduleId` | direct array |
-| `GET /api/certificates` | direct array |
-| `GET /api/forum/:courseId` | `.posts[]` |
-| `GET /api/inscriptions` | `.inscriptions[]`, `.total` |
-| `GET /api/payments` | `.payments[]`, `.total` |
-| `GET /api/enrollments` | `.enrollments[]` |
-| `GET /api/certificates/verify/:code` | `.valid`, `.certificate`, `.studentName` |
-
-## Seeded Data (Dev)
-
-Run: `pnpm --filter @workspace/api-server run seed`
-
-- 5 filieres: Comptabilité, Marketing, Informatique de Gestion, GRH, Fiscalité
-- 4 staff users + 7 teachers + 20 students (across all filières)
-- 15 courses (3 per filière, mix PUBLISHED/DRAFT), 13 modules, 16 chapters
-- 12 inscriptions (all statuses: APPROVED, PENDING, UNDER_REVIEW, REJECTED)
-- 8 enrollments (students linked to courses)
-- 36 payments spanning 6 months — all 3 operators, all types (INSCRIPTION_FEE, COURSE_FEE, EXAM_FEE), all statuses
-
-## Important Notes
-
-- `lib/api-zod/src/index.ts` is **overwritten by Orval** on each codegen run — must manually restore to `export * from "./generated/api";`
-- Orval config: `schemas` option **removed** from zod config to prevent duplicate type exports
-- Frontend uses `(data as any)` casts for analytics fields where API response shape differs from generated types
-- Course modules/chapters are loaded from `useGetCourseById` (which returns nested modules+chapters), not separate calls in the learn page
+- `CONTEXT.md` — contexte complet du projet ISC Mbujimayi
+- `SPECS.md` — spécifications détaillées par module
+- Voir le skill `pnpm-workspace` pour la structure monorepo

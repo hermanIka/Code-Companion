@@ -29,7 +29,7 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "PORT=25266 BASE_PATH=/ pnpm --filter @workspace/isc-platform run dev"
+args = "VITE_CLERK_PUBLISHABLE_KEY=$CLERK_PUBLISHABLE_KEY PORT=25266 BASE_PATH=/ pnpm --filter @workspace/isc-platform run dev"
 waitForPort = 25266
 
 [agent]

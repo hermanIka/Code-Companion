@@ -1,0 +1,2 @@
+- [Vite Clerk env var](vite-clerk-env.md) — VITE_CLERK_PUBLISHABLE_KEY doit être injecté en préfixe de commande workflow, pas comme secret direct
+- [ISC Platform routing](isc-platform-routing.md) — utilise Wouter v3, pas react-router-dom ; décision finale pour bundle size DRC
