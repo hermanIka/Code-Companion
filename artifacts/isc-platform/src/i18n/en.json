@@ -118,10 +118,18 @@
   },
   "chatbot": {
     "title": "ISC Assistant",
-    "greeting": "Hello! How can I help you?",
+    "greeting": "Hello! I am the virtual assistant of ISC Mbujimayi. Ask me anything about enrollment, programs, fees or academic life.",
     "loading": "Loading...",
     "placeholder": "Your question...",
     "typing": "Assistant is typing...",
+    "quick_replies_label": "Frequently asked questions:",
+    "quick_replies": [
+      "How do I enroll at ISC Mbujimayi?",
+      "What programs are available?",
+      "What are the academic fees?",
+      "How do I pay tuition?",
+      "How do I access online courses?"
+    ],
     "escalate_prompt": "I couldn't find a precise answer in our knowledge base. Would you like me to escalate your question to our AI advisor?",
     "escalate_confirm": "Yes, escalate",
     "escalate_cancel": "No thanks",

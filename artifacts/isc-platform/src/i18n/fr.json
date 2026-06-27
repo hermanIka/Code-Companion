@@ -118,10 +118,18 @@
   },
   "chatbot": {
     "title": "Assistant ISC",
-    "greeting": "Bonjour ! Comment puis-je vous aider ?",
+    "greeting": "Bonjour ! Je suis l'assistant virtuel de l'ISC Mbujimayi. Posez-moi vos questions sur les inscriptions, les filières, les frais ou la vie académique.",
     "loading": "Chargement...",
     "placeholder": "Votre question...",
     "typing": "L'assistant répond...",
+    "quick_replies_label": "Questions fréquentes :",
+    "quick_replies": [
+      "Comment s'inscrire à l'ISC Mbujimayi ?",
+      "Quelles sont les filières disponibles ?",
+      "Quels sont les frais académiques ?",
+      "Comment payer le minerval ?",
+      "Comment accéder aux cours en ligne ?"
+    ],
     "escalate_prompt": "Je n'ai pas trouvé de réponse précise dans notre base de connaissances. Voulez-vous que je transmette votre question à notre conseiller IA ?",
     "escalate_confirm": "Oui, transmettre",
     "escalate_cancel": "Non merci",

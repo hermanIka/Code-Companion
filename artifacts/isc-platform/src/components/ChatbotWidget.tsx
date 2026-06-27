@@ -266,7 +266,24 @@ export function ChatbotWidget() {
               {isSignedIn && isLoading ? (
                 <div className="text-center text-sm text-muted-foreground">{t("chatbot.loading")}</div>
               ) : displayMessages.length === 0 ? (
-                <div className="text-center text-sm text-muted-foreground">{t("chatbot.greeting")}</div>
+                <div className="space-y-4">
+                  <div className="bg-muted rounded-lg p-3 text-sm text-foreground">
+                    <p className="font-medium text-primary mb-1">🎓 Assistant ISC Mbujimayi</p>
+                    <p>{t("chatbot.greeting")}</p>
+                  </div>
+                  <p className="text-xs text-muted-foreground font-medium">{t("chatbot.quick_replies_label")}</p>
+                  <div className="flex flex-col gap-2">
+                    {(t("chatbot.quick_replies", { returnObjects: true }) as string[]).map((q: string) => (
+                      <button
+                        key={q}
+                        onClick={() => { setMessage(q); }}
+                        className="text-left text-xs rounded-lg border border-border bg-background hover:bg-muted px-3 py-2 transition-colors text-foreground"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               ) : (
                 displayMessages.map((msg) => (
                   <div key={msg.id} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
