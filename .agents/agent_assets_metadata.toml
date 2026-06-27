@@ -54,3 +54,63 @@ id = "x3RYHD3KMSNH9gUI1p3Z_"
 uri = "file://artifacts/isc-platform/public/images/course-default.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "7N3xMqubvWtESrAntlbmx"
+uri = "file://artifacts/isc-platform/public/images/filiere-compta.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "p6TKdHUL2umttKC0AgcDZ"
+uri = "file://artifacts/isc-platform/public/images/filiere-fisc.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "pH7MlU9yey5_SZ8rLLs7B"
+uri = "file://artifacts/isc-platform/public/images/filiere-mkt.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "nE-X5PEj1XZbVBAqz7vC6"
+uri = "file://artifacts/isc-platform/public/images/filiere-info.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "NfO_fE4lCyjwiaMqLRJ09"
+uri = "file://artifacts/isc-platform/public/images/filiere-secdir.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "eJhKbqDAlIl2Og-u-7JSq"
+uri = "file://artifacts/isc-platform/public/images/course-compta-generale.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "PakV5KXHrEiGT45m_HxeZ"
+uri = "file://artifacts/isc-platform/public/images/course-compta-analytique.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "9bmDS23rj5OX-OBj-HiH2"
+uri = "file://artifacts/isc-platform/public/images/course-audit.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Xeiu36G110Mf3mEl2GoVI"
+uri = "file://artifacts/isc-platform/public/images/course-fiscalite-entreprises.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "_p2bPAOfO936yjA_tdx-h"
+uri = "file://artifacts/isc-platform/public/images/course-procedures-fiscales.png"
+type = "image"
+title = "generated_image"

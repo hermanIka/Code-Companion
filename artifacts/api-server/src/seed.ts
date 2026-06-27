@@ -152,114 +152,122 @@ async function seed() {
 
   // ── Courses ───────────────────────────────────────────────────────────────
   // Thumbnails mapped per filière using generated images
-  const THUMB = {
-    COMPTA: "/images/course-finance.png",
-    FISC:   "/images/course-finance.png",
-    MKT:    "/images/course-marketing.png",
-    INFO:   "/images/course-informatique.png",
-    SECDIR: "/images/course-management.png",
-    COMM:   "/images/course-commerce.png",
-  };
-
+  // Thumbnails — unique per course where available, filière image as fallback
   const courses: InsertCourse[] = [
-    // ── COMPTABILITÉ (fCompta) ───────────────────────────────────────────
+    // ── COMPTABILITÉ ──────────────────────────────────────────────────────
     {
       id: nanoid(), teacherId: teachers[2]!.id, filiereId: fCompta!.id,
-      title: "Comptabilité Générale", thumbnail: THUMB.COMPTA,
+      title: "Comptabilité Générale",
+      thumbnail: "/images/course-compta-generale.png",
       description: "Principes fondamentaux OHADA : plan comptable, journal, grand-livre, balance et états financiers annuels.",
       status: "PUBLISHED", level: "L1", duration: 80,
     },
     {
       id: nanoid(), teacherId: teachers[2]!.id, filiereId: fCompta!.id,
-      title: "Comptabilité Analytique", thumbnail: THUMB.COMPTA,
+      title: "Comptabilité Analytique",
+      thumbnail: "/images/course-compta-analytique.png",
       description: "Méthodes de coût de revient, analyse de la rentabilité et tableaux de bord financiers d'entreprise.",
       status: "PUBLISHED", level: "L2", duration: 60,
     },
     {
       id: nanoid(), teacherId: teachers[2]!.id, filiereId: fCompta!.id,
-      title: "Audit et Contrôle Interne", thumbnail: THUMB.COMPTA,
+      title: "Audit et Contrôle Interne",
+      thumbnail: "/images/course-audit.png",
       description: "Techniques d'audit financier, normes ISA et dispositifs de contrôle interne en entreprise.",
       status: "PUBLISHED", level: "L3", duration: 50,
     },
-    // ── FISCALITÉ (fFisc) ─────────────────────────────────────────────────
+    // ── FISCALITÉ ──────────────────────────────────────────────────────────
     {
       id: nanoid(), teacherId: teachers[5]!.id, filiereId: fFisc!.id,
-      title: "Fiscalité des Entreprises", thumbnail: THUMB.FISC,
+      title: "Fiscalité des Entreprises",
+      thumbnail: "/images/course-fiscalite-entreprises.png",
       description: "Impôt sur les bénéfices, TVA, taxe professionnelle et obligations déclaratives en RDC.",
       status: "PUBLISHED", level: "L1", duration: 65,
     },
     {
       id: nanoid(), teacherId: teachers[5]!.id, filiereId: fFisc!.id,
-      title: "Procédures Fiscales", thumbnail: THUMB.FISC,
+      title: "Procédures Fiscales",
+      thumbnail: "/images/course-procedures-fiscales.png",
       description: "Contrôle fiscal, contentieux, réclamations et garanties du contribuable en République Démocratique du Congo.",
       status: "PUBLISHED", level: "L2", duration: 40,
     },
     {
       id: nanoid(), teacherId: teachers[5]!.id, filiereId: fFisc!.id,
-      title: "Droit Fiscal International", thumbnail: THUMB.FISC,
+      title: "Droit Fiscal International",
+      thumbnail: "/images/filiere-fisc.png",
       description: "Conventions fiscales bilatérales, prix de transfert et planification fiscale internationale.",
       status: "PUBLISHED", level: "L3", duration: 55,
     },
-    // ── MARKETING (fMkt) ──────────────────────────────────────────────────
+    // ── MARKETING ─────────────────────────────────────────────────────────
     {
       id: nanoid(), teacherId: teachers[0]!.id, filiereId: fMkt!.id,
-      title: "Fondamentaux du Marketing", thumbnail: THUMB.MKT,
+      title: "Fondamentaux du Marketing",
+      thumbnail: "/images/filiere-mkt.png",
       description: "Concepts clés du marketing : segmentation, ciblage, positionnement, mix marketing et comportement du consommateur.",
       status: "PUBLISHED", level: "L1", duration: 50,
     },
     {
       id: nanoid(), teacherId: teachers[0]!.id, filiereId: fMkt!.id,
-      title: "Marketing Digital", thumbnail: THUMB.MKT,
+      title: "Marketing Digital",
+      thumbnail: "/images/course-marketing.png",
       description: "Réseaux sociaux, SEO, publicité en ligne et stratégie de contenu pour les entreprises de la RDC.",
       status: "PUBLISHED", level: "L2", duration: 40,
     },
     {
       id: nanoid(), teacherId: teachers[0]!.id, filiereId: fMkt!.id,
-      title: "Étude de Marché et Gestion Commerciale", thumbnail: THUMB.COMM,
+      title: "Étude de Marché et Gestion Commerciale",
+      thumbnail: "/images/course-commerce.png",
       description: "Méthodologie d'enquête, analyse de la concurrence, segmentation du marché et stratégies commerciales.",
       status: "PUBLISHED", level: "L2", duration: 45,
     },
-    // ── INFORMATIQUE DE GESTION (fInfo) ───────────────────────────────────
+    // ── INFORMATIQUE DE GESTION ───────────────────────────────────────────
     {
       id: nanoid(), teacherId: teachers[1]!.id, filiereId: fInfo!.id,
-      title: "Bases de Données et SQL", thumbnail: THUMB.INFO,
+      title: "Bases de Données et SQL",
+      thumbnail: "/images/filiere-info.png",
       description: "Bases de données relationnelles, modèle Entité-Association et langage SQL avancé pour la gestion.",
       status: "PUBLISHED", level: "L1", duration: 45,
     },
     {
       id: nanoid(), teacherId: teachers[1]!.id, filiereId: fInfo!.id,
-      title: "Développement Web et Applications de Gestion", thumbnail: THUMB.INFO,
+      title: "Développement Web et Applications de Gestion",
+      thumbnail: "/images/course-informatique.png",
       description: "HTML, CSS, JavaScript et frameworks modernes pour créer des applications web de gestion d'entreprise.",
       status: "PUBLISHED", level: "L2", duration: 60,
     },
     {
       id: nanoid(), teacherId: teachers[1]!.id, filiereId: fInfo!.id,
-      title: "Systèmes d'Information en Gestion", thumbnail: THUMB.INFO,
+      title: "Systèmes d'Information en Gestion",
+      thumbnail: "/images/course-management.png",
       description: "Architecture des SI, ERP, progiciels de gestion intégrée (Sage, SAP) et sécurité informatique.",
       status: "PUBLISHED", level: "L3", duration: 55,
     },
-    // ── SECRÉTARIAT DE DIRECTION (fSecdir) ────────────────────────────────
+    // ── SECRÉTARIAT DE DIRECTION ──────────────────────────────────────────
     {
       id: nanoid(), teacherId: teachers[4]!.id, filiereId: fSecdir!.id,
-      title: "Techniques du Secrétariat", thumbnail: THUMB.SECDIR,
+      title: "Techniques du Secrétariat",
+      thumbnail: "/images/filiere-secdir.png",
       description: "Gestion du courrier, accueil des visiteurs, organisation des réunions et tenue des archives d'entreprise.",
       status: "PUBLISHED", level: "L1", duration: 50,
     },
     {
       id: nanoid(), teacherId: teachers[6]!.id, filiereId: fSecdir!.id,
-      title: "Bureautique et Applications Informatiques", thumbnail: THUMB.SECDIR,
+      title: "Bureautique et Applications Informatiques",
+      thumbnail: "/images/course-default.png",
       description: "Maîtrise de Microsoft Office (Word, Excel, PowerPoint), gestion de la messagerie et outils collaboratifs.",
       status: "PUBLISHED", level: "L1", duration: 45,
     },
     {
       id: nanoid(), teacherId: teachers[4]!.id, filiereId: fSecdir!.id,
-      title: "Correspondance Administrative et Commerciale", thumbnail: THUMB.SECDIR,
+      title: "Correspondance Administrative et Commerciale",
+      thumbnail: "/images/course-default.png",
       description: "Rédaction professionnelle : lettres, rapports, comptes rendus, notes de service et communications officielles.",
       status: "PUBLISHED", level: "L2", duration: 35,
     },
     {
       id: nanoid(), teacherId: teachers[3]!.id, filiereId: fSecdir!.id,
-      title: "Management de Bureau et Organisation", thumbnail: THUMB.SECDIR,
+      title: "Management de Bureau et Organisation",
+      thumbnail: "/images/course-default.png",
       description: "Gestion du temps, organisation du bureau d'un dirigeant, coordination des agendas et accueil de haut niveau.",
       status: "PUBLISHED", level: "L2", duration: 40,
     },

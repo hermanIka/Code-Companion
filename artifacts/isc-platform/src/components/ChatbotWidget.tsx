@@ -236,30 +236,18 @@ export function ChatbotWidget() {
   return (
     <>
       {!isOpen && (
-        <button
+        <Button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 left-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full shadow-2xl font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95"
-          style={{
-            background: "linear-gradient(135deg, #39ff14 0%, #00e5ff 100%)",
-            color: "#0a0a0a",
-            boxShadow: "0 0 20px #39ff1488, 0 0 40px #00e5ff44, 0 4px 24px rgba(0,0,0,0.3)",
-            animation: "chatbot-pulse 2.5s ease-in-out infinite",
-          }}
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 h-12 rounded-full shadow-xl font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95"
           data-testid="button-open-chat"
         >
           <MessageCircle className="h-5 w-5 flex-shrink-0" />
           <span>Plus d&apos;infos</span>
-          <style>{`
-            @keyframes chatbot-pulse {
-              0%, 100% { box-shadow: 0 0 20px #39ff1488, 0 0 40px #00e5ff44, 0 4px 24px rgba(0,0,0,0.3); }
-              50% { box-shadow: 0 0 30px #39ff14cc, 0 0 60px #00e5ff88, 0 4px 24px rgba(0,0,0,0.3); }
-            }
-          `}</style>
-        </button>
+        </Button>
       )}
 
       {isOpen && (
-        <Card className="fixed bottom-6 left-6 w-80 shadow-2xl z-50 flex flex-col h-[500px]">
+        <Card className="fixed bottom-6 right-6 w-80 shadow-2xl z-50 flex flex-col h-[500px]">
           <CardHeader className="p-4 border-b flex flex-row items-center justify-between">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5 text-primary" />

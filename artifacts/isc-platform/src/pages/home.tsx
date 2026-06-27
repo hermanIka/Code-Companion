@@ -137,46 +137,48 @@ export default function Home() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filieresLoading ? (
               Array.from({ length: 3 }).map((_, i) => (
-                <Skeleton key={i} className="h-32 w-full rounded-xl" />
-              ))
-            ) : filieres.length === 0 ? (
-              [
-                { name: "Comptabilité", code: "COMPTA", icon: Award },
-                { name: "Marketing", code: "MKTG", icon: Globe },
-                { name: "Informatique de Gestion", code: "INFO", icon: BookOpen },
-              ].map((f) => (
-                <Card key={f.code} className="hover-elevate">
-                  <CardHeader>
-                    <div className="flex justify-between items-start">
-                      <f.icon className="h-8 w-8 text-primary mb-2" />
-                      <Badge variant="secondary">{f.code}</Badge>
-                    </div>
-                    <CardTitle>{f.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">{t("home.program_default_desc")}</p>
-                  </CardContent>
-                </Card>
+                <Skeleton key={i} className="h-52 w-full rounded-xl" />
               ))
             ) : (
-              filieres.slice(0, 6).map((filiere) => (
-                <Card key={filiere.id} className="hover-elevate">
-                  <CardHeader>
-                    <div className="flex justify-between items-start">
-                      <GraduationCap className="h-8 w-8 text-primary mb-2" />
-                      <Badge variant="secondary">{filiere.code}</Badge>
+              (filieres.length > 0 ? filieres : [
+                { id: "c", name: "Comptabilité", code: "COMPTA", description: "Formation en comptabilité et finance d'entreprise selon les normes OHADA.", duration: 4, studentCount: 0 },
+                { id: "m", name: "Marketing", code: "MKT", description: "Formation en stratégie commerciale et marketing digital.", duration: 4, studentCount: 0 },
+                { id: "i", name: "Informatique de Gestion", code: "INFO", description: "Formation en développement logiciel et systèmes d'information.", duration: 4, studentCount: 0 },
+              ] as typeof filieres).slice(0, 6).map((filiere) => {
+                const FILIERE_IMAGES: Record<string, string> = {
+                  COMPTA: "/images/filiere-compta.png",
+                  FISC:   "/images/filiere-fisc.png",
+                  MKT:    "/images/filiere-mkt.png",
+                  INFO:   "/images/filiere-info.png",
+                  SECDIR: "/images/filiere-secdir.png",
+                };
+                const img = FILIERE_IMAGES[filiere.code] ?? "/images/about-campus.png";
+                return (
+                  <Card key={filiere.id} className="hover-elevate overflow-hidden group cursor-pointer">
+                    <div className="aspect-video w-full overflow-hidden">
+                      <img
+                        src={img}
+                        alt={filiere.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
                     </div>
-                    <CardTitle>{filiere.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground line-clamp-2">{filiere.description}</p>
-                    <div className="flex justify-between items-center mt-4 text-xs text-muted-foreground font-medium">
-                      <span>{filiere.duration} {t("home.years")}</span>
-                      <span className="flex items-center gap-1"><Users className="h-3 w-3"/> {filiere.studentCount} {t("programs.students")}</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))
+                    <CardHeader className="pb-2">
+                      <div className="flex justify-between items-start">
+                        <CardTitle className="text-base leading-tight">{filiere.name}</CardTitle>
+                        <Badge variant="secondary" className="ml-2 flex-shrink-0">{filiere.code}</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground line-clamp-2">{filiere.description}</p>
+                      <div className="flex justify-between items-center mt-3 text-xs text-muted-foreground font-medium">
+                        <span className="flex items-center gap-1"><GraduationCap className="h-3 w-3"/>{filiere.duration} {t("home.years")}</span>
+                        <span className="flex items-center gap-1"><Users className="h-3 w-3"/> {filiere.studentCount} {t("programs.students")}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })
             )}
           </div>
         </section>
