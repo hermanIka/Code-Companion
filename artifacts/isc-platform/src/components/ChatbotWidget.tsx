@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { MessageCircle, X, Send, Bot, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -233,12 +234,13 @@ export function ChatbotWidget() {
     }
   };
 
-  return (
+  const widget = (
     <>
       {!isOpen && (
         <Button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 h-12 rounded-full shadow-xl font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95"
+          style={{ position: "fixed", bottom: "1.5rem", right: "1.5rem", zIndex: 9999 }}
+          className="flex items-center gap-2 px-5 h-12 rounded-full shadow-xl font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95"
           data-testid="button-open-chat"
         >
           <MessageCircle className="h-5 w-5 flex-shrink-0" />
@@ -247,7 +249,9 @@ export function ChatbotWidget() {
       )}
 
       {isOpen && (
-        <Card className="fixed bottom-6 right-6 w-80 shadow-2xl z-50 flex flex-col h-[500px]">
+        <Card
+          style={{ position: "fixed", bottom: "1.5rem", right: "1.5rem", zIndex: 9999 }}
+          className="w-80 shadow-2xl flex flex-col h-[500px]">
           <CardHeader className="p-4 border-b flex flex-row items-center justify-between">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5 text-primary" />
@@ -354,4 +358,6 @@ export function ChatbotWidget() {
       )}
     </>
   );
+
+  return createPortal(widget, document.body);
 }
