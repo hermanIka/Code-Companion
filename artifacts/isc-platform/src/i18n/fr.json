@@ -99,7 +99,7 @@
     "operators": {
       "ORANGE_MONEY": "Orange Money",
       "AIRTEL_MONEY": "Airtel Money",
-      "MTN_MONEY": "MTN Mobile Money"
+      "VODACOM_MONEY": "Vodacom Money"
     },
     "status": {
       "confirmed": "Confirmé",

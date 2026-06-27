@@ -38,7 +38,7 @@ Le dossier est déposé au Service des Inscriptions (bloc administratif, RDC). L
 • Frais d'examen par session : 15 USD
 • Frais de rattrapage : 10 USD/matière
 
-Paiement via Mobile Money (MTN, Airtel, Orange) directement sur la plateforme ou au guichet financier. Un reçu vous est remis automatiquement après chaque paiement.`,
+Paiement via Mobile Money (Vodacom, Airtel, Orange) directement sur la plateforme ou au guichet financier. Un reçu vous est remis automatiquement après chaque paiement.`,
   },
   {
     keywords: ["filiere", "filière", "programme", "formation", "option", "departement", "département", "section"],
@@ -134,7 +134,7 @@ Téléchargez vos certificats depuis : Tableau de bord → "Mes certificats".`,
   {
     keywords: ["paiement", "mobile money", "mtn", "airtel", "orange", "money", "transaction", "recharge", "virement"],
     answer: `Paiements Mobile Money disponibles sur la plateforme :
-• 📱 MTN Mobile Money : *126# → "Paiement marchand"
+• 📱 Vodacom Money : *400# → "M-Pesa Paiement"
 • 📱 Airtel Money : *185# → "Paiement"
 • 📱 Orange Money : *144# → "Paiement marchand"
 
@@ -209,7 +209,7 @@ INFORMATIONS OFFICIELLES ISC MBUJIMAYI :
 - 3 facultés : Sciences Commerciales et Financières | Informatique de Gestion | Secrétariat de Direction
 - Durée des études : 4 ans (G1, G2, G3 = Graduat ; L1 = Licence)
 - Frais d'inscription : 25 USD | Minerval annuel : 150–200 USD | Frais d'examen : 15 USD
-- Paiements : MTN Mobile Money (*126#), Airtel Money (*185#), Orange Money (*144#)
+- Paiements : Vodacom Money (*400#), Airtel Money (*185#), Orange Money (*144#)
 - Adresse : Avenue Kabinda, Quartier Muya, Mbujimayi, Kasaï-Oriental, RDC
 - Contact : +243 97 000 0000 (secrétariat) | info@isc-mbujimayi.cd
 - Dossier d'inscription requis : Diplôme d'État + acte de naissance + photos d'identité + carte nationale

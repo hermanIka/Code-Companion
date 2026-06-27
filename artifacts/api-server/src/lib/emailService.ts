@@ -205,7 +205,7 @@ export function buildInscriptionStatusEmail(params: {
 }
 
 const OPERATOR_LABELS: Record<string, string> = {
-  MTN_MONEY: "MTN Mobile Money",
+  VODACOM_MONEY: "Vodacom Money",
   AIRTEL_MONEY: "Airtel Money",
   ORANGE_MONEY: "Orange Money",
 };

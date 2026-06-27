@@ -150,7 +150,7 @@ router.post("/inscriptions", requireAuth, async (req, res): Promise<void> => {
   const paymentOperatorRef = rawBody.paymentOperatorRef as string | undefined;
   const paymentAmount = rawBody.paymentAmount as number | string | undefined;
 
-  const VALID_OPERATORS = ["MTN_MONEY", "AIRTEL_MONEY", "ORANGE_MONEY"];
+  const VALID_OPERATORS = ["VODACOM_MONEY", "AIRTEL_MONEY", "ORANGE_MONEY"];
 
   let createdPaymentRef: string | null = null;
   if (paymentOperator && VALID_OPERATORS.includes(paymentOperator) && paymentPhone && paymentOperatorRef) {
@@ -163,7 +163,7 @@ router.post("/inscriptions", requireAuth, async (req, res): Promise<void> => {
         amount: String(paymentAmount ?? "15000"),
         currency: "CDF",
         type: "INSCRIPTION_FEE",
-        operator: paymentOperator as "MTN_MONEY" | "AIRTEL_MONEY" | "ORANGE_MONEY",
+        operator: paymentOperator as "VODACOM_MONEY" | "AIRTEL_MONEY" | "ORANGE_MONEY",
         phoneNumber: paymentPhone,
         status: "CONFIRMED",
         operatorRef: paymentOperatorRef,

@@ -7,7 +7,7 @@ import { sendEmail, buildInscriptionReceivedEmail } from "../lib/emailService";
 
 const router: IRouter = Router();
 
-const VALID_OPERATORS = ["MTN_MONEY", "AIRTEL_MONEY", "ORANGE_MONEY"] as const;
+const VALID_OPERATORS = ["VODACOM_MONEY", "AIRTEL_MONEY", "ORANGE_MONEY"] as const;
 type MobileOperator = typeof VALID_OPERATORS[number];
 
 router.post("/pre-register", async (req, res): Promise<void> => {

@@ -109,7 +109,7 @@ router.post("/payments/initiate", requireAuth, async (req, res): Promise<void> =
     })
     .returning();
 
-  simulateMobileMoneyPayment(payment.id, payment.operator ?? "MTN_MONEY");
+  simulateMobileMoneyPayment(payment.id, payment.operator ?? "VODACOM_MONEY");
 
   res.status(201).json({ ...payment, amount: payment.amount?.toString() ?? "0" });
 });
@@ -138,7 +138,7 @@ router.post("/payments/callback/:operator", async (req, res): Promise<void> => {
     return;
   }
   const OPERATOR_CANONICAL: Record<string, string> = {
-    mtn: "MTN_MONEY",
+    vodacom: "VODACOM_MONEY",
     airtel: "AIRTEL_MONEY",
     orange: "ORANGE_MONEY",
   };
